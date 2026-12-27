@@ -1,4 +1,4 @@
-import { ReactElement } from "react";
+import type { ReactElement } from "react";
 
 import {
   FaAws,
@@ -12,7 +12,6 @@ import {
 import {
   SiKubernetes,
   SiTerraform,
-  SiAnsible,
   SiGithubactions,
 } from "react-icons/si";
 
@@ -30,7 +29,6 @@ const skills: Skill[] = [
   { name: "Git", icon: <FaGitAlt size={45} /> },
   { name: "GitHub", icon: <FaGithub size={45} /> },
   { name: "Jenkins", icon: <FaJenkins size={45} /> },
-  { name: "Ansible", icon: <SiAnsible size={45} /> },
   { name: "GitHub Actions", icon: <SiGithubactions size={45} /> },
   { name: "Bash", icon: <FaLinux size={45} /> },
 ];
