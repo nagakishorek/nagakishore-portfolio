@@ -3,16 +3,9 @@
 import profile from "@/content/profile";
 import contact from "@/content/contact";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { TypeAnimation } from "react-type-animation";
 import { FaGithub, FaLinkedin, FaEnvelope, FaArrowRight } from "react-icons/fa";
-
-const terminalLines = [
-  { prompt: "$", text: "terraform apply", color: "text-emerald-300" },
-  { prompt: "✓", text: "VPC & networking provisioned", color: "text-slate-300" },
-  { prompt: "✓", text: "Amazon EKS cluster ready", color: "text-slate-300" },
-  { prompt: "✓", text: "CI/CD pipeline configured", color: "text-slate-300" },
-  { prompt: "→", text: "Deploying with confidence", color: "text-blue-300" },
-];
 
 export default function Hero() {
   return (
@@ -83,55 +76,33 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.94, x: 24 }}
           animate={{ opacity: 1, scale: 1, x: 0 }}
           transition={{ duration: 0.85, delay: 0.15 }}
-          className="relative mx-auto w-full max-w-xl"
+          className="relative mx-auto w-full max-w-2xl"
         >
-          <div className="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-blue-500/20 via-cyan-400/5 to-indigo-500/20 blur-2xl" />
-          <div className="glass-panel soft-glow relative overflow-hidden rounded-[1.7rem]">
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
-              <div className="flex items-center gap-2">
-                <span className="h-3 w-3 rounded-full bg-rose-400/90" />
-                <span className="h-3 w-3 rounded-full bg-amber-300/90" />
-                <span className="h-3 w-3 rounded-full bg-emerald-400/90" />
+          <div className="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-blue-500/20 via-cyan-400/10 to-indigo-500/20 blur-2xl" />
+          <div className="glass-panel soft-glow relative overflow-hidden rounded-[1.7rem] p-2 sm:p-3">
+            <div className="flex items-center justify-between px-3 py-3 sm:px-4">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-cyan-300">Architecture spotlight</p>
+                <h2 className="mt-1 text-base font-bold text-white sm:text-lg">My AWS EKS &amp; DevSecOps workflow</h2>
               </div>
-              <span className="font-mono text-xs text-slate-500">cloud-infrastructure.sh</span>
-              <span className="text-xs text-emerald-300">● WORKFLOW</span>
+              <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-[10px] font-bold tracking-wide text-emerald-300">END TO END</span>
             </div>
-
-            <div className="p-6 sm:p-8">
-              <div className="mb-7">
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-blue-300">Infrastructure workflow</p>
-                <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">From code to cloud.</h2>
-                <p className="mt-2 text-sm leading-6 text-slate-400">A practical view of the tools and workflows I work with.</p>
-              </div>
-
-              <div className="rounded-xl border border-slate-700/70 bg-[#050b18]/90 p-5 font-mono text-xs leading-7 sm:text-sm">
-                {terminalLines.map((line) => (
-                  <div key={line.text} className={line.color}>
-                    <span className="mr-3 text-slate-500">{line.prompt}</span>{line.text}
-                  </div>
-                ))}
-                <div className="mt-2 h-px bg-gradient-to-r from-blue-500/60 to-transparent" />
-                <p className="mt-3 text-slate-500">workflow_status <span className="text-emerald-300">success</span></p>
-              </div>
-
-              <div className="mt-5 grid grid-cols-3 gap-3">
-                {[
-                  ["01", "PLAN"],
-                  ["02", "BUILD"],
-                  ["03", "DEPLOY"],
-                ].map(([number, label]) => (
-                  <div key={number} className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-3 text-center">
-                    <p className="text-lg font-black text-blue-300">{number}</p>
-                    <p className="mt-1 text-[10px] font-bold tracking-[0.18em] text-slate-500">{label}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <Image
+              src="/devops-architecture.svg"
+              alt="Architecture diagram showing GitHub source code, GitHub Actions, DevSecOps security scanning, Terraform provisioning, and workloads running on Amazon EKS inside an AWS VPC."
+              width={1400}
+              height={900}
+              priority
+              unoptimized
+              className="h-auto w-full rounded-xl border border-cyan-400/20"
+            />
+            <p className="px-3 pb-2 pt-3 text-center text-xs leading-5 text-slate-400">
+              Source control → security gates → Infrastructure as Code → Kubernetes delivery
+            </p>
           </div>
-
-          <div className="absolute -bottom-6 -left-5 hidden rounded-xl border border-blue-400/20 bg-slate-900/90 px-4 py-3 shadow-xl sm:block">
-            <p className="text-xs text-slate-400">Professional experience</p>
-            <p className="mt-1 text-xl font-bold text-white">6 years <span className="text-sm font-medium text-blue-300">in DevOps</span></p>
+          <div className="absolute -bottom-5 -left-3 hidden rounded-xl border border-blue-400/20 bg-slate-900/95 px-4 py-3 shadow-xl sm:block">
+            <p className="text-xs text-slate-400">Cloud &amp; DevOps experience</p>
+            <p className="mt-1 text-lg font-bold text-white">6 years <span className="text-xs font-medium text-blue-300">building &amp; automating</span></p>
           </div>
         </motion.div>
       </div>
