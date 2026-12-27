@@ -94,7 +94,7 @@ export default function Hero() {
                 <span className="h-3 w-3 rounded-full bg-emerald-400/90" />
               </div>
               <span className="font-mono text-xs text-slate-500">cloud-infrastructure.sh</span>
-              <span className="text-xs text-emerald-300">● LIVE</span>
+              <span className="text-xs text-emerald-300">● WORKFLOW</span>
             </div>
 
             <div className="p-6 sm:p-8">
